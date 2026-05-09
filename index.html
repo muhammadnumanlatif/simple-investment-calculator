@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARB Mango Farms - Payment Plans</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <!-- Replace with actual logo if available, or use placeholder -->
+            <img src="https://img.icons8.com/color/96/mango.png" alt="ARB Logo">
+            <span class="logo-text">ARB MANGO FARMS</span>
+        </div>
+        <nav>
+            <span lang="ur" style="font-size: 1.2rem; color: var(--primary-color);">زرخیز زمین: خوابوں سے حقیقت تک</span>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Pick Your Dream Farm Land</h1>
+        <p>Owning a farm is as easy as buying a toy! Choose your size and see how small your monthly savings need to be.</p>
+    </section>
+
+    <div class="plan-toggle">
+        <button class="toggle-btn active" onclick="setPlan('installment')">Installment Plan</button>
+        <button class="toggle-btn" onclick="setPlan('cash')">Cash Plan (Big Discount!)</button>
+    </div>
+
+    <main class="calculator-container">
+        <div class="calc-card">
+            <div class="calc-inputs">
+                <h3 id="plan-title">Monthly Payment Plan</h3>
+                
+                <div class="input-group">
+                    <label for="plot-slider">Choose Plot Size: <span id="plot-value">5</span> Marlas</label>
+                    <input type="range" id="plot-slider" min="0" max="6" step="1" value="0">
+                    <div class="range-labels">
+                        <span>5M</span>
+                        <span>10M</span>
+                        <span>20M</span>
+                        <span>40M</span>
+                        <span>80M</span>
+                        <span>160M</span>
+                        <span>320M</span>
+                    </div>
+                </div>
+
+                <div class="simple-explainer" style="background: #f0f7f0; padding: 15px; border-radius: 10px; font-size: 0.9rem; border-left: 4px solid var(--primary-color);">
+                    <p id="explainer-text"><strong>12-Year-Old Explanation:</strong> It's like a piggy bank. You put a small amount in every month for 43 months, and then the whole land is yours!</p>
+                </div>
+            </div>
+
+            <div class="calc-display">
+                <div class="display-item">
+                    <span class="display-label">Total Price</span>
+                    <span class="display-value" id="total-price">PKR 645,000</span>
+                </div>
+                
+                <div id="installment-details">
+                    <div class="display-item">
+                        <span class="display-label">Monthly Installment</span>
+                        <span class="display-value" id="monthly-payment">PKR 15,000</span>
+                    </div>
+                    <div class="display-item">
+                        <span class="display-label">Duration</span>
+                        <span class="display-value">43 Months</span>
+                    </div>
+                </div>
+
+                <div id="cash-details" style="display: none;">
+                    <div class="display-item">
+                        <span class="display-label">Discount Applied</span>
+                        <span class="display-value discount" id="discount-value">PKR 12,900</span>
+                    </div>
+                    <div class="display-item">
+                        <span class="display-label">Final Cash Price</span>
+                        <span class="display-value" id="final-price" style="color: var(--secondary-color);">PKR 632,100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="features">
+        <h2>Why ARB Mango Farms?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-tree"></i>
+                <h3>Ready Farms</h3>
+                <p>Trees are already growing. No waiting!</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-chart-line"></i>
+                <h3>Profit Sharing</h3>
+                <p>Pay 75% and start earning from mangoes.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-halved"></i>
+                <h3>Safe & Secure</h3>
+                <p>100% legal ownership in your name.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-house-chimney"></i>
+                <h3>Mini Mud House</h3>
+                <p>A cozy place for your weekend trips.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="fomo-banner">
+        <div class="fomo-content">
+            <span style="text-transform: uppercase; letter-spacing: 2px; font-weight: 700; color: var(--accent-color);">Limited Time Offer</span>
+            <h2>Prices are going up in...</h2>
+            
+            <div class="countdown">
+                <div class="count-item">
+                    <span class="count-number" id="days">02</span>
+                    <span class="count-label">Days</span>
+                </div>
+                <div class="count-item">
+                    <span class="count-number" id="hours">14</span>
+                    <span class="count-label">Hours</span>
+                </div>
+                <div class="count-item">
+                    <span class="count-number" id="mins">45</span>
+                    <span class="count-label">Mins</span>
+                </div>
+                <div class="count-item">
+                    <span class="count-number" id="secs">22</span>
+                    <span class="count-label">Secs</span>
+                </div>
+            </div>
+
+            <p style="margin-bottom: 30px; font-size: 1.1rem; opacity: 0.9;">Only <strong>3 plots</strong> left at current installment rates. Don't miss out on your legacy!</p>
+            
+            <a href="https://wa.me/923396643678" class="cta-btn">Book My Plot Now <i class="fab fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <a href="https://wa.me/923396643678" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 ARB Mango Farms. All rights reserved. | Simple Payment Solutions</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
